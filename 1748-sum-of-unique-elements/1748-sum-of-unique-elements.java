@@ -1,6 +1,7 @@
 class Solution {
     public int sumOfUnique(int[] nums) {
         int[] arr = new int[nums.length];
+        int sum = 0;
 
         for(int i = 0; i < nums.length; i++){
             int c = 0;
@@ -9,12 +10,7 @@ class Solution {
                     c++;
                 }
             }
-            arr[i] = c;
-        }
-
-        int sum = 0;
-        for(int i = 0; i < arr.length; i++){
-            if(arr[i] == 1){
+           if(c == 1){
                 sum += nums[i];
             }
         }
