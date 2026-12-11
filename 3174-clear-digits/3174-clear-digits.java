@@ -6,7 +6,6 @@ class Solution {
                 st.pop();
             }else{
                 st.push(s.charAt(i));
-                System.out.println(s.charAt(i));
             }
         }
 
