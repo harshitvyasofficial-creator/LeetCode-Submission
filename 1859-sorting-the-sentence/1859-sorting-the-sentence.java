@@ -7,12 +7,6 @@ class Solution {
             b[a[i].charAt(a[i].length()-1) - '0'-1] = a[i].substring(0,a[i].length()-1);
         }
 
-        String c = "";
-        for(int i = 0; i < b.length; i++){
-            c+= b[i];
-            if(i != b.length-1) c+= " ";
-        }
-
-        return c;
+       return String.join(" ",b);
     }
 }
