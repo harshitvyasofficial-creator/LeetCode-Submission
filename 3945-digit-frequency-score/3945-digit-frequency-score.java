@@ -1,16 +1,12 @@
 class Solution {
     public int digitFrequencyScore(int n) {
-        HashMap<Integer, Integer> map = new HashMap<>();
-
-        while(n > 0){
-            map.put(n%10, map.getOrDefault(n%10, 0)+1);
-            n /= 10;
+        int temp=0;
+        int sum=0;
+        while(n>0){
+            temp=n%10;
+            sum+=temp;
+            n=n/10;
         }
-        int sum = 0;
-        for(int i : map.keySet()){
-            sum += i * map.get(i);
-        }
-
         return sum;
     }
 }
