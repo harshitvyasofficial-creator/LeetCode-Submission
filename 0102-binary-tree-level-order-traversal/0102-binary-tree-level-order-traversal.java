@@ -14,41 +14,29 @@
  * }
  */
 class Solution {
-    public static List<List<Integer>> arr = new ArrayList<>();
-    public static List<Integer> lst = new ArrayList<>();
-
-    public static void fun(TreeNode root){
-        Queue<TreeNode> queue = new LinkedList<>();
-        queue.add(root);
-        queue.add(null);
-        while(!queue.isEmpty()){
-            TreeNode newNode = queue.remove();
-            if(newNode == null){
-                arr.add(new ArrayList<>(lst));
-                if(queue.isEmpty()){
-                    break;
-                }else{
-                    lst.clear();
-                    queue.add(null);
-                }
-            }else{
-                lst.add(newNode.val);
-                if(newNode.left != null){
-                    queue.add(newNode.left);
-                }
-                if(newNode.right != null){
-                    queue.add(newNode.right);
-                }
-
-            }
-        }
-    }
-
     public List<List<Integer>> levelOrder(TreeNode root) {
-        arr.clear();
-        lst.clear();
+        Queue<TreeNode> q = new LinkedList<>();
+        List<List<Integer>> arr = new ArrayList<>(); 
         if(root == null) return arr;
-        fun(root);
+
+        q.add(root);
+        while(!q.isEmpty()){
+            ArrayList<Integer> arr2 = new ArrayList<>();
+            int y = q.size();
+            for(int i = 0; i < y; i++){
+                TreeNode x = q.remove();
+                arr2.add(x.val);
+                if(x.left != null){
+                    q.add(x.left);
+                }
+                if(x.right != null){
+                    q.add(x.right);
+                }
+            }
+            arr.add(arr2);
+        }
+
         return arr;
+
     }
 }
